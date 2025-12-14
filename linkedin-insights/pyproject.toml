@@ -1,0 +1,17 @@
+[project]
+name = "linkedin-insights"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "cryptography>=46.0.3",
+    "fastapi>=0.124.4",
+    "pydantic>=2.12.5",
+    "pymysql>=1.1.2",
+    "selenium>=4.39.0",
+    "sqlalchemy>=2.0.45",
+    "uvicorn>=0.38.0",
+    "webdriver-manager>=4.0.2",
+]

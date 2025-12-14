@@ -1,0 +1,9 @@
+beautifulsoup4
+fastapi
+pydantic
+pymysql
+selenium
+sqlalchemy
+uvicorn
+webdriver-manager
+cryptography

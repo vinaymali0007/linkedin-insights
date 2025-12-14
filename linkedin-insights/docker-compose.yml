@@ -1,0 +1,55 @@
+services:
+  # 1. The FastAPI Backend
+  backend:
+    build: .
+    container_name: linkedin_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://user:password@db/linkedin_db
+      - SELENIUM_URL=http://selenium:4444/wd/hub
+    depends_on:
+      db:
+        condition: service_healthy
+      selenium:
+        condition: service_started
+    networks:
+      - linkedin_net
+
+  # 2. Database (MySQL as per assignment)
+  db:
+    image: mysql:8.0
+    container_name: linkedin_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: linkedin_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306" # Exposed for debugging
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - linkedin_net
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 3. Selenium Standalone Chrome (The Browser)
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: linkedin_selenium
+    shm_size: "2gb" # Crucial: Chrome crashes in Docker without shared memory
+    ports:
+      - "4444:4444"
+    networks:
+      - linkedin_net
+
+networks:
+  linkedin_net:
+    driver: bridge
+
+volumes:
+  db_data:
